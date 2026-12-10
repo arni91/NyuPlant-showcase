@@ -17,7 +17,7 @@ P&ID NYU-PID-001 rev. 0.5 (draft), drawn to ISA-5.1 and ISO 10628. Three units: 
 
 ## What exists today
 
-The basic engineering package and a simulated process:
+The basic engineering package and a simulated process, served over OPC UA:
 
 | Deliverable | Content |
 |---|---|
@@ -27,6 +27,7 @@ The basic engineering package and a simulated process:
 | DEXPI 2.0.1 file | The P&ID topology in the open exchange format, validated against the official schema |
 | I/O signal list, NYU-IO-001 | 38 signals (AI, AO, DI, DO) with type and range; printable XLSX workbook |
 | Process model | Dynamic mass and energy balances of tanks, dosing, reactor, jacket loop and transfer, with Arrhenius kinetics; deterministic and runs up to 100 times faster than real time |
+| OPC UA server | The process model as the control sees it, as if it were the plant: one variable per I/O signal, with engineering units and range; signed and encrypted, each client trusted by its certificate; real time or step by step for automated tests; checked with 4diac FORTE as the client |
 
 ## Target architecture
 
@@ -54,8 +55,8 @@ flowchart TB
 
 | Step | Layer | Result | Status |
 |---|---|---|---|
-| 1 | Engineering and process model | URS, P&ID, tag lists, DEXPI file, I/O list, process model | Engineering and model done (v0.7.0); server next |
-| 2 | Distributed control, 4diac and OPC UA | The three units controlled independently | Planned |
+| 1 | Engineering and process model | URS, P&ID, tag lists, DEXPI file, I/O list, process model | Done (v0.8.0) |
+| 2 | Distributed control, 4diac and OPC UA | The three units controlled independently | In progress: OPC UA server of the process model done (v0.8.0) |
 | 3 | ISA-88 batch manager | A BatchML recipe runs end to end | Planned |
 | 4 | SCADA with FUXA | Operator screens, alarms, users | Planned |
 | 5 | Historian, audit trail and batch report | Automatic batch report | Planned |
