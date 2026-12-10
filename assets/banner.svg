@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title">
+  <title id="title">NyuPlant: a jacketed batch reactor drawn as a P&amp;ID next to a drawing title block</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#000"/>
+    </marker>
+    <marker id="arrow-tw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b0763f"/>
+    </marker>
+  </defs>
+
+  <!-- Hoja: fondo blanco para que se lea igual en el tema claro y en el oscuro de GitHub -->
+  <rect x="0" y="0" width="1200" height="300" fill="#fff"/>
+  <rect x="10" y="10" width="1180" height="280" fill="none" stroke="#000" stroke-width="3"/>
+
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+    <!-- Alimentación desde dosificación -->
+    <path d="M30 42 H168 V86" stroke-width="2.6" marker-end="url(#arrow)"/>
+    <!-- Agitador: motor, eje e impulsor -->
+    <circle cx="210" cy="54" r="17" fill="#fff"/>
+    <path d="M210 71 V206"/>
+    <ellipse cx="195" cy="206" rx="15" ry="5"/>
+    <ellipse cx="225" cy="206" rx="15" ry="5"/>
+    <!-- R-201: cuerpo con fondos elípticos y camisa -->
+    <path d="M150 112 A60 28 0 0 1 270 112 V198 A60 30 0 0 1 150 198 Z"/>
+    <path d="M150 140 L136 152 V200 A74 40 0 0 0 284 200 V152 L270 140" stroke-width="1.6"/>
+    <!-- Válvula de fondo y transferencia -->
+    <path d="M210 240 V264 H400" stroke-width="2.6" marker-end="url(#arrow)"/>
+  </g>
+  <text x="210" y="59" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">M</text>
+
+  <!-- Lazo de la camisa (agua templada) con P-201 -->
+  <g fill="none" stroke="#b0763f" stroke-width="2.2">
+    <path d="M284 162 H370 V163"/>
+    <path d="M370 191 V194 H286" marker-end="url(#arrow-tw)"/>
+    <circle cx="370" cy="177" r="14" fill="#fff"/>
+    <path d="M370 163 L382 172"/>
+  </g>
+  <text x="392" y="182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2f6690">P-201</text>
+
+  <!-- TIC-201: función de control en pantalla compartida, señal hasta la camisa -->
+  <path d="M100 170 H136" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <rect x="58" y="148" width="42" height="42" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <circle cx="79" cy="169" r="19" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <path d="M60 169 H98" stroke="#000" stroke-width="1.4"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+    <text x="79" y="164">TIC</text>
+    <text x="79" y="183">201</text>
+  </g>
+
+  <!-- Etiqueta de equipo, como en el P&ID -->
+  <ellipse cx="80" cy="238" rx="32" ry="12" fill="#fff" stroke="#2f6690" stroke-width="1.6"/>
+  <text x="80" y="243" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2f6690" text-anchor="middle">R-201</text>
+
+  <!-- Cajetín -->
+  <g fill="none" stroke="#000">
+    <rect x="440" y="30" width="730" height="240" stroke-width="2.6"/>
+    <path d="M440 190 H1170 M640 190 V270 M910 190 V270" stroke-width="1.6"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="466" y="122" font-size="76" font-weight="700" fill="#000">NyuPlant</text>
+    <text x="468" y="162" font-size="21" fill="#333">A small simulated batch plant, engineered like a real one</text>
+
+    <text x="462" y="214" font-size="12" letter-spacing="0.6" fill="#6b6b6b">DOC. NO.</text>
+    <text x="462" y="250" font-size="20" font-weight="700" fill="#000">NYU-PID-001</text>
+
+    <text x="662" y="214" font-size="12" letter-spacing="0.6" fill="#6b6b6b">REFERENCE STANDARDS</text>
+    <text x="662" y="250" font-size="20" font-weight="700" fill="#000">ISA-88, ISA-95, ISA-5.1</text>
+
+    <text x="932" y="214" font-size="12" letter-spacing="0.6" fill="#6b6b6b">STAGE</text>
+    <text x="932" y="250" font-size="20" font-weight="700" fill="#000">Basic engineering</text>
+  </g>
+</svg>
