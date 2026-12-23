@@ -66,5 +66,9 @@
 </table>
 </details>
 
+<h2>How it is built</h2>
+
+<p>Every feature starts from a written spec traced to the user requirements. It is built with AI coding agents, with every change reviewed by me.</p>
+
 <hr>
 <p><sub>Python 3.12 · Public engineering showcase · Source code is private. All rights reserved. Drawings, images and videos may not be reused.</sub></p>
