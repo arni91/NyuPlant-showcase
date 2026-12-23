@@ -1,76 +1,74 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="NyuPlant: a jacketed batch reactor drawn as a P&ID next to a drawing title block" width="900">
-</p>
+<img src="assets/banner.svg" width="100%" alt="NyuPlant™ · Batch plant simulation, from dosing to transfer">
 
-# NyuPlant™
+<h1>From a P&amp;ID to a live OPC UA signal</h1>
 
-A small batch chemical plant, simulated and engineered the way a real plant project runs: requirements, P&ID and tag lists first, then control, batch, SCADA, MES and ERP, all on free software and following ISA-88 and ISA-95.
-For engineers who want to see one plant's whole automation stack, from the instrument tag up to the ERP order.
+<p>Can a controller read a plant before anyone builds it? NyuPlant models a 100 L batch reactor and exposes its instruments through an OPC UA server. A 4diac FORTE client has already connected to the simulated plant.</p>
 
-This repository is the public showcase: it shows results, layer by layer. The code is private.
+<p><strong>v0.8.0</strong> · Engineering package and simulation complete · Distributed control in progress</p>
 
-## The plant
+<h2>Follow a batch through the plant</h2>
 
-[![P&ID NYU-PID-001 rev. 0.5](assets/pid-NYU-PID-001.png)](assets/pid-NYU-PID-001.png)
+<p>Start at the two tanks on the left. Follow the black lines into the reactor, then trace the outlet at the bottom to the product tank. The animated header illustrates the flow path without modelling batch timing.</p>
 
-P&ID NYU-PID-001 rev. 0.5 (draft), drawn to ISA-5.1 and ISO 10628. Three units: dosing of two raw materials (unit 100), a 100 L jacketed reactor with an exothermic reaction and a tempered water loop on cascade temperature control (unit 200), and transfer to the product tank (unit 300).
+<a href="assets/pid-NYU-PID-001.png"><img src="assets/pid-NYU-PID-001.png" width="100%" alt="Full piping and instrumentation diagram with the two dosing lines, reactor jacket loop and product transfer"></a>
 
-## What exists today
+<p><sub>NYU-PID-001 · Revision 0.5 · Draft · ISA-5.1 and ISO 10628 · <a href="assets/pid-NYU-PID-001.png">Open the full drawing</a></sub></p>
 
-The basic engineering package and a simulated process, served over OPC UA:
+<details open>
+<summary><strong>100 · Dosing</strong> &nbsp; Where do the feed lines meet?</summary>
+<p>Trace the outlet of tank <code>T-101</code> through pump <code>P-101</code> to nozzle <code>N1</code>. The second feed from <code>T-102</code> takes a separate path to <code>N2</code>. Both enter the same vessel, <code>R-201</code>.</p>
+</details>
 
-| Deliverable | Content |
-|---|---|
-| User requirements, NYU-URS-001 v0.3 | 77 requirements in ten areas: process, control, batch, HMI, alarms, data, security, integration, availability and maintenance |
-| Tag lists | 9 equipment items, 44 instruments and 16 lines; each equipment item and instrument is traced to the requirements it covers |
-| P&ID NYU-PID-001 rev. 0.5 | Drawn in draw.io; also read from AutoCAD as DXF |
-| DEXPI 2.0.1 file | The P&ID topology in the open exchange format, validated against the official schema |
-| I/O signal list, NYU-IO-001 | 38 signals (AI, AO, DI, DO) with type and range; printable XLSX workbook |
-| Process model | Dynamic mass and energy balances of tanks, dosing, reactor, jacket loop and transfer, with Arrhenius kinetics; deterministic and runs up to 100 times faster than real time |
-| OPC UA server | The process model as the control sees it, as if it were the plant: one variable per I/O signal, with engineering units and range; signed and encrypted, each client trusted by its certificate; real time or step by step for automated tests; checked with 4diac FORTE as the client |
+<details>
+<summary><strong>200 · Reaction</strong> &nbsp; Which temperature does the controller see?</summary>
+<p>Find <code>TT-201</code> on the left of the reactor. It measures the contents. On the right, <code>TT-202</code> measures the water in the jacket loop. The drawing shows how the two measurements fit into the planned cascade control scheme for the exothermic reaction.</p>
+</details>
 
-## Target architecture
+<details>
+<summary><strong>300 · Transfer</strong> &nbsp; Where does the finished batch go?</summary>
+<p>From bottom outlet <code>N6</code>, follow the product line through <code>XV-201</code> and pump <code>P-301</code> to tank <code>T-301</code>. The level transmitter on the receiving tank is <code>LT-301</code>.</p>
+</details>
 
-Each layer is a separate process that talks to the others only through a standard interface, so any of them can be replaced.
+<h2>What the controller can test today</h2>
 
-```mermaid
-flowchart TB
-    ERP["ERP<br/>Odoo Community"]
-    MES["Lightweight MES"]
-    BATCH["ISA-88 batch manager"]
-    SCADA["SCADA/HMI<br/>FUXA"]
-    HIST["Historian<br/>PostgreSQL + TimescaleDB"]
-    CTRL["Distributed control<br/>4diac/FORTE, OpenPLC as alternative"]
-    PROC["Simulated process"]
+<p>The OPC UA server exposes one variable for each of the 38 I/O signals, with its engineering units and range. A client can follow the process in real time or advance it in steps to repeat a test. Client certificates establish trust, and the connection uses signing and encryption.</p>
 
-    ERP <-->|"B2MML (ISA-95)"| MES
-    MES <-->|BatchML| BATCH
-    BATCH <-->|OPC UA| CTRL
-    CTRL <-->|"OPC UA, MQTT"| SCADA
-    CTRL -->|"OPC UA, MQTT"| HIST
-    CTRL <-->|simulated I/O| PROC
-```
+<p>The process model tracks mass and energy through dosing, reaction, jacket circulation and transfer. It uses Arrhenius kinetics and can run deterministically at up to 100 times real time.</p>
 
-## Status by layer
+<details>
+<summary><strong>Inspect the engineering package</strong> · 77 requirements and 44 instruments</summary>
+<table>
+<tr><th>Deliverable</th><th>Scope</th></tr>
+<tr><td>NYU-URS-001 v0.3</td><td>77 user requirements across ten areas, from process operation to maintenance.</td></tr>
+<tr><td>Tag register</td><td>9 equipment items, 44 instruments and 16 lines. Each equipment item and instrument links back to its requirements.</td></tr>
+<tr><td>Drawing exchange</td><td>P&amp;ID drawn in draw.io and read from AutoCAD DXF. DEXPI 2.0.1 topology validated against the official schema.</td></tr>
+<tr><td>NYU-IO-001</td><td>38 analog and digital inputs and outputs, with types and ranges in a printable XLSX workbook.</td></tr>
+</table>
+</details>
 
-| Step | Layer | Result | Status |
-|---|---|---|---|
-| 1 | Engineering and process model | URS, P&ID, tag lists, DEXPI file, I/O list, process model | Done (v0.8.0) |
-| 2 | Distributed control, 4diac and OPC UA | The three units controlled independently | In progress: OPC UA server of the process model done (v0.8.0) |
-| 3 | ISA-88 batch manager | A BatchML recipe runs end to end | Planned |
-| 4 | SCADA with FUXA | Operator screens, alarms, users | Planned |
-| 5 | Historian, audit trail and batch report | Automatic batch report | Planned |
-| 6 | Network zones (OPNsense) | Purdue model zones applied | Planned |
-| 7 | Odoo and ISA-95 integration | ERP order to batch, consumption back in the ERP | Planned |
-| 8 | Lightweight MES | Orders, genealogy and batch traceability | Planned |
-| 9 | Controller swap test (OpenPLC) | Video of the complete flow | Planned |
+<h2>Next milestone: independent unit control</h2>
 
-Screenshots and short videos of each layer are added here when it is finished. No dates are promised.
+<p>The next test is to control dosing, reaction and transfer independently with 4diac FORTE. The server connection is working. Completing all three unit controllers is still ahead.</p>
 
-## How it is built
+<details>
+<summary><strong>Target architecture and remaining milestones</strong></summary>
+<p>Each layer runs as a separate process. Standard interfaces allow a layer to be replaced without redesigning its neighbours.</p>
+<a href="assets/architecture.svg"><img src="assets/architecture.svg" width="100%" alt="Target architecture from simulated I/O through distributed control and batch management to MES and ERP, with SCADA and a historian"></a>
+<p><sub>The highlighted process model is available today. The upper layers show the intended integration.</sub></p>
+<table>
+<tr><th>Planned layer</th><th>What would demonstrate it</th></tr>
+<tr><td>ISA-88 batch management</td><td>A complete BatchML recipe runs across the units.</td></tr>
+<tr><td>FUXA SCADA</td><td>Operators monitor the process and respond to alarms.</td></tr>
+<tr><td>PostgreSQL and TimescaleDB</td><td>The historian records a batch and produces its audit trail and report.</td></tr>
+<tr><td>OPNsense</td><td>Network zones follow the Purdue model.</td></tr>
+<tr><td>Odoo Community and MES</td><td>An ERP order starts a batch. Consumption and genealogy are traceable through the ISA-95 integration.</td></tr>
+<tr><td>Controller swap</td><td>Repeat the flow with OpenPLC in place of FORTE.</td></tr>
+</table>
+</details>
 
-Python 3.12 with uv, ruff, mypy and pytest, and GitHub Actions running the same checks as the local hooks. Every feature starts from a written spec traced to the user requirements, and it is built with AI coding agents, with every change reviewed by me.
+<h2>How it is built</h2>
 
-## License
+<p>Every feature starts from a written spec traced to the user requirements. It is built with AI coding agents, with every change reviewed by me.</p>
 
-All rights reserved. The code is not public, and the drawings, images and videos may not be reused.
+<hr>
+<p><sub>Python 3.12 · Public engineering showcase · Source code is private. All rights reserved. Drawings, images and videos may not be reused.</sub></p>

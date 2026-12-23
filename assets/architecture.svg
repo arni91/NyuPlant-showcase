@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="630" viewBox="0 0 960 630">
+<title>Target architecture · Planned integration above the process model</title>
+<rect width="960" height="630" fill="#0b222d"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#eaf7ff">
+<path d="M480 65V529M160 430H800" stroke="#7ab4c7" stroke-width="2"/>
+<g transform="translate(350 36)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">Odoo Community</text><text x="130" y="59" font-size="17" fill="#c6dce5">ERP</text></g>
+<g transform="translate(350 154)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">Lightweight MES</text><text x="130" y="59" font-size="17" fill="#c6dce5">Production orders</text></g>
+<g transform="translate(350 272)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">Batch manager</text><text x="130" y="59" font-size="17" fill="#c6dce5">ISA-88 recipes</text></g>
+<g transform="translate(350 390)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">4diac FORTE</text><text x="130" y="59" font-size="17" fill="#c6dce5">Distributed control</text></g>
+<g transform="translate(350 508)"><rect width="260" height="76" rx="5" fill="#12584f" stroke="#73efcf"/><text x="130" y="33" font-size="23" font-weight="bold">Process model</text><text x="130" y="59" font-size="17" fill="#c6dce5">Simulated plant</text></g>
+<g transform="translate(35 390)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">FUXA</text><text x="130" y="59" font-size="17" fill="#c6dce5">SCADA / HMI</text></g>
+<g transform="translate(665 390)"><rect width="260" height="76" rx="5" fill="#163444" stroke="#608494"/><text x="130" y="33" font-size="23" font-weight="bold">TimescaleDB</text><text x="130" y="59" font-size="17" fill="#c6dce5">Historian</text></g>
+<g font-size="17" text-anchor="start" fill="#9adbd2">
+<text x="496" y="139">B2MML · ISA-95</text>
+<text x="496" y="257">BatchML</text>
+<text x="496" y="375">OPC UA</text>
+<text x="496" y="493">OPC UA · Simulated I/O</text>
+</g>
+<g fill="#9adbd2" font-size="17"><text x="165" y="367">OPC UA / MQTT</text><text x="795" y="367">OPC UA / MQTT</text></g>
+</g></svg>
